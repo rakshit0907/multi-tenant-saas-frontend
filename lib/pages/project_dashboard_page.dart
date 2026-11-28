@@ -103,7 +103,7 @@ class _ProjectDashboardPageState extends State<ProjectDashboardPage> {
       return '${difference.inDays} days ago';
     }
 
-    return '${date.day}/${date.month}/${date.year}';
+    return formatDate(date);
   }
 
   String _formatMilestoneDate(dynamic value) {
@@ -113,7 +113,7 @@ class _ProjectDashboardPageState extends State<ProjectDashboardPage> {
 
     if (date == null) return 'No target date';
 
-    return '${date.day}/${date.month}/${date.year}';
+    return formatDate(date);
   }
 
   String _formatStatus(dynamic status) {

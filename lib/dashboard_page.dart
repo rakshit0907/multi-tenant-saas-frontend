@@ -12,6 +12,7 @@ import 'pages/workspace_settings_page.dart';
 import 'pages/calendar_page.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_spacing.dart';
+import 'utils/date_format.dart' as date_format;
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -174,7 +175,7 @@ class _DashboardPageState extends State<DashboardPage> {
             String formatDate(DateTime? date) {
               if (date == null) return 'Not set';
 
-              return '${date.day}/${date.month}/${date.year}';
+              return date_format.formatDate(date);
             }
 
             return AlertDialog(
@@ -354,7 +355,7 @@ class _DashboardPageState extends State<DashboardPage> {
     if (date == null) return 'Not set';
 
     final localDate = date.toLocal();
-    return '${localDate.day}/${localDate.month}/${localDate.year}';
+    return date_format.formatDate(localDate);
   }
 
   Future<void> showEditProjectDialog(Project project) async {
@@ -384,7 +385,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
               final localDate = date.toLocal();
 
-              return '${localDate.day}/${localDate.month}/${localDate.year}';
+              return date_format.formatDate(localDate);
             }
 
             Future<void> pickStartDate() async {
@@ -848,7 +849,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
     final localDate = date.toLocal();
 
-    return '${localDate.day}/${localDate.month}/${localDate.year}';
+    return date_format.formatDate(localDate);
   }
 
   @override
