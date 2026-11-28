@@ -5,6 +5,7 @@ import 'kanban_page.dart';
 import 'members_page.dart';
 import 'milestones_page.dart';
 import 'tasks_page.dart';
+import '../utils/date_format.dart';
 
 class ProjectDashboardPage extends StatefulWidget {
   final String projectId;
@@ -473,7 +474,7 @@ class _ProjectDashboardPageState extends State<ProjectDashboardPage> {
                                           Text(
                                             dueDate == null
                                                 ? "No due date"
-                                                : "${dueDate.day}/${dueDate.month}/${dueDate.year}",
+                                                : formatDate(dueDate),
                                             style: const TextStyle(
                                               fontSize: 12,
                                               color: AppColors.textSecondary,

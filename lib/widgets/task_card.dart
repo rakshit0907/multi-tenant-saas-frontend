@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/task.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../utils/date_format.dart';
 
 class TaskCard extends StatelessWidget {
   final Task task;
@@ -161,7 +162,7 @@ class TaskCard extends StatelessWidget {
                   const Icon(Icons.calendar_today, size: 14),
                   const SizedBox(width: 6),
                   Text(
-                    "${task.dueDate!.day}/${task.dueDate!.month}/${task.dueDate!.year}",
+                    formatDate(task.dueDate!),
                     style: const TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 12,
