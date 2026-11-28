@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/task_label.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../utils/date_format.dart';
 
 enum TaskPriority { LOW, MEDIUM, HIGH }
 
@@ -430,9 +431,7 @@ class _TaskDialogState extends State<TaskDialog> {
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.calendar_today),
                 title: Text(
-                  dueDate == null
-                      ? "Select Due Date"
-                      : "${dueDate!.day}/${dueDate!.month}/${dueDate!.year}",
+                  dueDate == null ? "Select Due Date" : formatDate(dueDate!),
                 ),
                 trailing: IconButton(
                   icon: const Icon(Icons.edit_calendar),
