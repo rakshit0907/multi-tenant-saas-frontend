@@ -135,7 +135,6 @@ class _WorkspaceMembersPageState extends State<WorkspaceMembersPage> {
         return scheme.secondary;
       case 'MEMBER':
         return AppColors.warningText;
-        ;
       default:
         return AppColors.textSecondary;
     }
