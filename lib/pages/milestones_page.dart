@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../utils/date_format.dart';
 
 class MilestonesPage extends StatefulWidget {
   final String projectId;
@@ -57,7 +58,7 @@ class _MilestonesPageState extends State<MilestonesPage> {
 
     if (date == null) return 'No target date';
 
-    return '${date.day}/${date.month}/${date.year}';
+    return formatDate(date);
   }
 
   Future<void> _showMilestoneDialog({Map<String, dynamic>? milestone}) async {
@@ -112,9 +113,7 @@ class _MilestonesPageState extends State<MilestonesPage> {
                           child: Text(
                             selectedDate == null
                                 ? 'No target date'
-                                : '${selectedDate!.day}/'
-                                      '${selectedDate!.month}/'
-                                      '${selectedDate!.year}',
+                                : formatDate(selectedDate!),
                           ),
                         ),
                         TextButton.icon(

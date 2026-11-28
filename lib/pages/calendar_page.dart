@@ -3,6 +3,7 @@ import 'package:table_calendar/table_calendar.dart';
 import '../services/api_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../utils/date_format.dart';
 
 class CalendarPage extends StatefulWidget {
   const CalendarPage({super.key});
@@ -488,10 +489,7 @@ class _CalendarPageState extends State<CalendarPage> {
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
-                            'No tasks due on '
-                            '${_selectedDate.day}/'
-                            '${_selectedDate.month}/'
-                            '${_selectedDate.year}',
+                            'No tasks due on ${formatDate(_selectedDate)}',
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(color: AppColors.textSecondary),

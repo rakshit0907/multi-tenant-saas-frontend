@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/workspace_member.dart';
 import '../services/api_service.dart';
 import '../theme/app_colors.dart';
+import '../utils/date_format.dart';
 
 class WorkspaceMembersPage extends StatefulWidget {
   final String workspaceRole;
@@ -122,7 +123,7 @@ class _WorkspaceMembersPageState extends State<WorkspaceMembersPage> {
 
     final localDate = date.toLocal();
 
-    return 'Joined ${localDate.day}/${localDate.month}/${localDate.year}';
+    return 'Joined ${formatDate(localDate)}';
   }
 
   Color roleColor(BuildContext context, String role) {
