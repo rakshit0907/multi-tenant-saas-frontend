@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../widgets/task_dialog.dart';
 import 'package:file_picker/file_picker.dart';
 import '../models/task_label.dart';
+import '../utils/labels.dart';
 
 class TaskDetailsPage extends StatefulWidget {
   final Task task;
@@ -626,12 +627,16 @@ class _TaskDetailsPageState extends State<TaskDetailsPage> {
               const SizedBox(height: 24),
             ],
 
-            buildInfoRow(Icons.flag, 'Priority', currentTask.priority),
+            buildInfoRow(
+              Icons.flag,
+              'Priority',
+              priorityLabel(currentTask.priority),
+            ),
 
             buildInfoRow(
               Icons.info_outline,
               'Status',
-              currentTask.status.replaceAll('_', ' '),
+              statusLabel(currentTask.status),
             ),
 
             if (currentTask.dueDate != null)

@@ -4,6 +4,7 @@ import '../models/task_label.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../utils/date_format.dart';
+import '../utils/labels.dart';
 
 enum TaskPriority { LOW, MEDIUM, HIGH }
 
@@ -373,7 +374,7 @@ class _TaskDialogState extends State<TaskDialog> {
               items: TaskPriority.values.map((priority) {
                 return DropdownMenuItem(
                   value: priority,
-                  child: Text(priority.name),
+                  child: Text(priorityLabel(priority.name)),
                 );
               }).toList(),
               onChanged: (value) {
@@ -394,7 +395,7 @@ class _TaskDialogState extends State<TaskDialog> {
               items: TaskStatus.values.map((status) {
                 return DropdownMenuItem(
                   value: status,
-                  child: Text(status.name),
+                  child: Text(statusLabel(status.name)),
                 );
               }).toList(),
               onChanged: (value) {

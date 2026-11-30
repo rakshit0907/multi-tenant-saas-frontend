@@ -4,6 +4,7 @@ import '../services/api_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../utils/date_format.dart';
+import '../utils/labels.dart';
 
 class CalendarPage extends StatefulWidget {
   const CalendarPage({super.key});
@@ -569,7 +570,7 @@ class _CalendarPageState extends State<CalendarPage> {
                               ),
 
                               Text(
-                                'Priority: ${task['priority'] ?? 'MEDIUM'}',
+                                'Priority: ${priorityLabel(task['priority']?.toString() ?? 'MEDIUM')}',
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(color: AppColors.textSecondary),
                               ),

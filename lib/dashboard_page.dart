@@ -13,6 +13,7 @@ import 'pages/calendar_page.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_spacing.dart';
 import 'utils/date_format.dart' as date_format;
+import 'utils/labels.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -771,7 +772,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     isActive ? Icons.check_circle : Icons.business_outlined,
                   ),
                   title: Text(workspace.name),
-                  subtitle: Text(workspace.role),
+                  subtitle: Text(roleLabel(workspace.role)),
                   trailing: isActive ? const Text('Active') : null,
                   enabled: !switchingWorkspace,
                   onTap: isActive
@@ -1061,7 +1062,7 @@ class _DashboardPageState extends State<DashboardPage> {
                         const SizedBox(width: AppSpacing.xs),
                         Expanded(
                           child: Text(
-                            '${activeWorkspace!.name} • $workspaceRole',
+                            '${activeWorkspace!.name} • ${roleLabel(workspaceRole)}',
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(color: AppColors.textSecondary),
                           ),
