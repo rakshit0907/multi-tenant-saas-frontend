@@ -6,6 +6,7 @@ import 'members_page.dart';
 import 'milestones_page.dart';
 import 'tasks_page.dart';
 import '../utils/date_format.dart';
+import '../utils/milestone_progress.dart';
 
 class ProjectDashboardPage extends StatefulWidget {
   final String projectId;
@@ -615,12 +616,17 @@ class _ProjectDashboardPageState extends State<ProjectDashboardPage> {
                                   ) ??
                                   0;
 
-                              final progressValue =
-                                  progress.clamp(0, 100) / 100.0;
-
                               final completed =
                                   milestone['status']?.toString() ==
                                   'COMPLETED';
+
+                              final milestoneProgressInfo = milestoneProgress(
+                                taskCount: taskCount,
+                                completedTaskCount: completedTaskCount,
+                                progress: progress,
+                                completed: completed,
+                              );
+                              final progressValue = milestoneProgressInfo.value;
 
                               return Padding(
                                 padding: const EdgeInsets.only(bottom: 18),
@@ -664,15 +670,14 @@ class _ProjectDashboardPageState extends State<ProjectDashboardPage> {
                                       children: [
                                         Expanded(
                                           child: Text(
-                                            '$completedTaskCount of '
-                                            '$taskCount tasks completed',
+                                            milestoneProgressInfo.summary,
                                             style: const TextStyle(
                                               fontSize: 12,
                                             ),
                                           ),
                                         ),
                                         Text(
-                                          '$progress%',
+                                          milestoneProgressInfo.percentText,
                                           style: const TextStyle(
                                             fontWeight: FontWeight.bold,
                                           ),
