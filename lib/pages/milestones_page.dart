@@ -4,6 +4,7 @@ import '../services/api_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../utils/date_format.dart';
+import '../utils/milestone_progress.dart';
 
 class MilestonesPage extends StatefulWidget {
   final String projectId;
@@ -471,7 +472,13 @@ class _MilestonesPageState extends State<MilestonesPage> {
                       int.tryParse(milestone['progress']?.toString() ?? '') ??
                       0;
 
-                  final progressValue = (progress.clamp(0, 100)) / 100.0;
+                  final milestoneProgressInfo = milestoneProgress(
+                    taskCount: taskCount,
+                    completedTaskCount: completedTaskCount,
+                    progress: progress,
+                    completed: completed,
+                  );
+                  final progressValue = milestoneProgressInfo.value;
 
                   return Card(
                     margin: EdgeInsets.zero,
@@ -566,7 +573,7 @@ class _MilestonesPageState extends State<MilestonesPage> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  '$completedTaskCount of $taskCount tasks completed',
+                                  milestoneProgressInfo.summary,
                                   style: Theme.of(context).textTheme.bodySmall
                                       ?.copyWith(
                                         color: AppColors.textSecondary,
@@ -575,7 +582,7 @@ class _MilestonesPageState extends State<MilestonesPage> {
                               ),
                               const SizedBox(width: AppSpacing.sm),
                               Text(
-                                '$progress%',
+                                milestoneProgressInfo.percentText,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(
                                       color: AppColors.textPrimary,
