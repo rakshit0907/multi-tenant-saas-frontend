@@ -13,10 +13,14 @@ import 'package:app_links/app_links.dart';
 import 'pages/workspace_invite_page.dart';
 import 'theme/app_theme.dart';
 import 'services/api_service.dart';
+import 'services/timeout_client.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() {
-  runApp(const MyApp());
+  http.runWithClient(
+    () => runApp(const MyApp()),
+    () => TimeoutClient(http.Client()),
+  );
 }
 
 class MyApp extends StatefulWidget {
