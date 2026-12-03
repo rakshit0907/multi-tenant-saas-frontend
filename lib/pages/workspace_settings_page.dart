@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/workspace.dart';
 import '../services/api_service.dart';
+import '../utils/labels.dart';
 
 class WorkspaceSettingsPage extends StatefulWidget {
   final Workspace workspace;
@@ -100,7 +101,7 @@ class _WorkspaceSettingsPageState extends State<WorkspaceSettingsPage> {
               labelText: 'Workspace name',
               border: const OutlineInputBorder(),
               helperText: isOwner
-                  ? 'Only the workspace owner can rename this workspace'
+                  ? 'As the owner, you can rename this workspace'
                   : 'Only the workspace owner can edit this setting',
             ),
           ),
@@ -137,7 +138,7 @@ class _WorkspaceSettingsPageState extends State<WorkspaceSettingsPage> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.groups_outlined),
             title: const Text('Your workspace role'),
-            subtitle: Text(widget.workspaceRole),
+            subtitle: Text(roleLabel(widget.workspaceRole)),
           ),
         ],
       ),
